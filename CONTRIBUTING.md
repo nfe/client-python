@@ -31,6 +31,9 @@ uv run pip-audit --strict --disable-pip -r requirements-audit.txt
 uv build && uv run twine check --strict dist/*
 ```
 
+O `pip-audit` só entra no ambiente com Python 3.11 ou superior, porque o `filelock` corrigido não
+suporta mais o 3.10. Com Python 3.10, use `uvx pip-audit` no lugar de `uv run pip-audit`.
+
 No GitHub, o CodeQL roda pelo default setup do repositório; não há workflow próprio dele em
 `.github/workflows/`.
 
@@ -39,7 +42,7 @@ No GitHub, o CodeQL roda pelo default setup do repositório; não há workflow p
 1. **Zero dependências de runtime.** O pacote usa só a biblioteca padrão. Dependências novas só
    no grupo `dev`.
 2. **Contrato vem da OpenAPI e de sonda ao vivo**, nunca de outro SDK. Quando algo não puder ser
-   observado, registre como inferência explícita (`docs/contrato/`).
+   observado, registre como inferência explícita na descrição do PR.
 3. **Nunca retentar emissão ambígua.** `POST` não é repetido após possível envio. Não mude a
    tabela de `src/nfeio/_core/retry.py` sem evidência da API.
 4. **Segurança:** nada de chave, senha ou documento em log, `repr` ou exceção; TLS sempre
