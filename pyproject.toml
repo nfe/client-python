@@ -46,7 +46,9 @@ dev = [
     "ruff>=0.7",
     "mypy>=1.13",
     "bandit>=1.8",
-    "pip-audit>=2.7",
+    # Python >= 3.11 only: pip-audit pulls filelock (via cachecontrol), and the filelock
+    # release that fixes its 2026 CVEs (4.2.1) dropped Python 3.10. CI audits on 3.12.
+    "pip-audit>=2.7; python_version >= '3.11'",
     "pyyaml>=6.0",
     "types-pyyaml>=6.0",
     "twine>=6.0",
