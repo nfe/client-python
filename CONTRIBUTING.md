@@ -31,6 +31,9 @@ uv run pip-audit --strict --disable-pip -r requirements-audit.txt
 uv build && uv run twine check --strict dist/*
 ```
 
+O `pip-audit` só entra no ambiente com Python 3.11 ou superior, porque o `filelock` corrigido não
+suporta mais o 3.10. Com Python 3.10, use `uvx pip-audit` no lugar de `uv run pip-audit`.
+
 No GitHub, o CodeQL roda pelo default setup do repositório; não há workflow próprio dele em
 `.github/workflows/`.
 
