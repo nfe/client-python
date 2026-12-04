@@ -323,7 +323,7 @@ class ClientConfig:
         api_key: str | None = None,
         data_api_key: str | None = None,
         base_urls: Mapping[ApiFamily | str, str] | None = None,
-        timeout: float | Timeout = Timeout(),  # noqa: B008 - frozen, immutable default
+        timeout: float | Timeout = Timeout(),
         max_retries: int = 3,
         retry_base_delay: float = 1.0,
         retry_max_delay: float = 30.0,
